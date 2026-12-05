@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Profile</title>
+
+    <style>
+        body {
+            background-color: lightblue;
+            text-align: center;
+            font-family: Arial;
+        }
+
+        h1 {
+            color: blue;
+        }
+
+        p {
+            color: black;
+        }
+
+        button {
+            background-color: green;
+            color: white;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>My Profile</h1>
+
+    <h2>About Me</h2>
+
+    <p>My name is Shree Mahalakshmi.</p>
+
+    <p>I am an engineering student.</p>
+
+    <p>I am interested in Java and Web Development.</p>
+
+    <h2>My Skills</h2>
+
+    <ul style="display: inline-block; text-align: left;">
+        <li>Java Programming</li>
+        <li>Python Programming</li>
+        <li>HTML and CSS</li>
+        <li>Problem Solving</li>
+        <li>Web Development</li>
+    </ul>
+
+    <br><br>
+
+    <button onclick="showMessage()">Click Me</button>
+
+    <p id="demo"></p>
+
+    <script>
+        function showMessage() {
+            document.getElementById("demo").innerHTML =
+            "Hello! Welcome to my Profile";
+        }
+    </script>
+
+</body>
+</html>
