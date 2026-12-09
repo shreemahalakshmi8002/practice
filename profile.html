@@ -1,66 +1,266 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>My Profile</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 6 Task - Responsive Profile Cards</title>
+  <style>
+    /* CSS Box Model Reset */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    <style>
-        body {
-            background-color: lightblue;
-            text-align: center;
-            font-family: Arial;
-        }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f7f6;
+      color: #333;
+      padding: 40px 20px;
+    }
 
-        h1 {
-            color: blue;
-        }
+    .page-title {
+      text-align: center;
+      margin-bottom: 35px;
+      font-size: 2rem;
+      color: #222;
+    }
 
-        p {
-            color: black;
-        }
+    /* Flexbox Container: 3 cards in one row on Desktop */
+    .cards-container {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: stretch;
+      gap: 25px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
 
-        button {
-            background-color: green;
-            color: white;
-            padding: 10px;
-        }
-    </style>
+    /* Card Styling & Box Model (padding, margin, border) */
+    .profile-card {
+      background-color: #ffffff;
+      border: 1px solid #e0e0e0;
+      border-radius: 12px;
+      padding: 25px;
+      margin: 5px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* Hover Effect */
+    .profile-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    .profile-img {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #4f46e5;
+      margin-bottom: 15px;
+    }
+
+    .profile-name {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 6px;
+    }
+
+    .profile-role {
+      font-size: 0.9rem;
+      color: #4f46e5;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .profile-desc {
+      font-size: 0.95rem;
+      color: #555;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    /* Skills Section */
+    .skills-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .skill-badge {
+      background-color: #eef2ff;
+      color: #4f46e5;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* Extra Info Box toggled by JS */
+    .extra-info {
+      display: none;
+      background-color: #f9fafb;
+      border-left: 3px solid #4f46e5;
+      padding: 10px 12px;
+      margin-bottom: 18px;
+      font-size: 0.88rem;
+      color: #374151;
+      text-align: left;
+      width: 100%;
+      border-radius: 4px;
+    }
+
+    .extra-info.show {
+      display: block;
+    }
+
+    /* View Profile Button */
+    .view-btn {
+      margin-top: auto;
+      background-color: #4f46e5;
+      color: #ffffff;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.25s ease;
+    }
+
+    .view-btn:hover {
+      background-color: #3730a3;
+    }
+
+    /* Media Query for Mobile: Stack cards one below another */
+    @media (max-width: 768px) {
+      .cards-container {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .profile-card {
+        width: 100%;
+        max-width: 400px;
+      }
+    }
+  </style>
 </head>
-
 <body>
 
-    <h1>My Profile</h1>
+  <h1 class="page-title">Meet Our Team</h1>
 
-    <h2>About Me</h2>
+  <section class="cards-container">
+    <!-- Card 1 -->
+    <div class="profile-card">
+      <img
+        src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80"
+        alt="Aarav Sharma"
+        class="profile-img"
+      />
+      <h2 class="profile-name">Ananya Sharma</h2>
+      <p class="profile-role">Frontend Developer</p>
+      <p class="profile-desc">
+        Passionate about building clean, accessible, and responsive web interfaces with modern web standards.
+      </p>
+      <div class="skills-container">
+        <span class="skill-badge">HTML5</span>
+        <span class="skill-badge">CSS3</span>
+        <span class="skill-badge">JavaScript</span>
+        <span class="skill-badge">React</span>
+      </div>
+      <div class="extra-info"></div>
+      <button class="view-btn" data-name="Ananya Sharma" data-details="Location: Bengaluru | Experience: 3 Years | Open to frontend collaborations.">
+        View Profile
+      </button>
+    </div>
 
-    <p>My name is Shree Mahalakshmi.</p>
+    <!-- Card 2 -->
+    <div class="profile-card">
+      <img
+        src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80"
+        alt="Rohan Verma"
+        class="profile-img"
+      />
+      <h2 class="profile-name">Rohan Verma</h2>
+      <p class="profile-role">UI/UX Designer</p>
+      <p class="profile-desc">
+        Focused on user-centered design systems, interactive prototypes, and intuitive digital journeys.
+      </p>
+      <div class="skills-container">
+        <span class="skill-badge">Figma</span>
+        <span class="skill-badge">Wireframing</span>
+        <span class="skill-badge">CSS Grid</span>
+        <span class="skill-badge">Prototyping</span>
+      </div>
+      <div class="extra-info"></div>
+      <button class="view-btn" data-name="Rohan Verma" data-details="Location: Chennai | Experience: 4 Years | Portfolio: rohan-designs.example.com">
+        View Profile
+      </button>
+    </div>
 
-    <p>I am an engineering student.</p>
+    <!-- Card 3 -->
+    <div class="profile-card">
+      <img
+        src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80"
+        alt="Priya Nair"
+        class="profile-img"
+      />
+      <h2 class="profile-name">Priya Nair</h2>
+      <p class="profile-role">Full-Stack Developer</p>
+      <p class="profile-desc">
+        Enjoys solving backend architecture puzzles and connecting seamless APIs to fast user interfaces.
+      </p>
+      <div class="skills-container">
+        <span class="skill-badge">Node.js</span>
+        <span class="skill-badge">JavaScript</span>
+        <span class="skill-badge">MongoDB</span>
+        <span class="skill-badge">Git</span>
+      </div>
+      <div class="extra-info"></div>
+      <button class="view-btn" data-name="Priya Nair" data-details="Location: Mumbai | Experience: 5 Years | Currently building scalable web apps.">
+        View Profile
+      </button>
+    </div>
+  </section>
 
-    <p>I am interested in Java and Web Development.</p>
+  <script>
+    // Select all View Profile buttons using DOM
+    const viewButtons = document.querySelectorAll('.view-btn');
 
-    <h2>My Skills</h2>
+    viewButtons.forEach((button) => {
+      button.addEventListener('click', function () {
+        // Traverse DOM to find the parent card and its extra-info container
+        const card = this.closest('.profile-card');
+        const infoBox = card.querySelector('.extra-info');
 
-    <ul style="display: inline-block; text-align: left;">
-        <li>Java Programming</li>
-        <li>Python Programming</li>
-        <li>HTML and CSS</li>
-        <li>Problem Solving</li>
-        <li>Web Development</li>
-    </ul>
+        // Read data attributes from the button
+        const userName = this.getAttribute('data-name');
+        const userDetails = this.getAttribute('data-details');
 
-    <br><br>
-
-    <button onclick="showMessage()">Click Me</button>
-
-    <p id="demo"></p>
-
-    <script>
-        function showMessage() {
-            document.getElementById("demo").innerHTML =
-            "Hello! Welcome to my Profile";
+        // Toggle visibility and update DOM content
+        if (infoBox.classList.contains('show')) {
+          infoBox.classList.remove('show');
+          this.textContent = 'View Profile';
+        } else {
+          infoBox.textContent = `Hello! Viewing ${userName}'s profile — ${userDetails}`;
+          infoBox.classList.add('show');
+          this.textContent = 'Hide Profile';
         }
-    </script>
+      });
+    });
+  </script>
 
 </body>
 </html>
