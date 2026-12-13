@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Image Gallery</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: lightblue;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .container {
+            background-color: white;
+            width: 400px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        h1 {
+            color: darkblue;
+        }
+
+        img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        button {
+            background-color: blue;
+            color: white;
+            padding: 10px 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: darkblue;
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                width: 90%;
+                box-sizing: border-box;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>My Image Gallery</h1>
+
+        <img id="galleryImage"
+        src="https://picsum.photos/id/237/600/400">
+
+        <p id="imageNumber">Image 1 of 4</p>
+
+        <button onclick="previousImage()">Previous</button>
+
+        <button onclick="nextImage()">Next</button>
+
+    </div>
+
+    <script>
+
+        let images = [
+            "https://picsum.photos/id/237/600/400",
+            "https://picsum.photos/id/1025/600/400",
+            "https://picsum.photos/id/106/600/400",
+            "https://picsum.photos/id/1084/600/400"
+        ];
+
+        let index = 0;
+
+        function displayImage() {
+            document.getElementById("galleryImage").src = images[index];
+
+            document.getElementById("imageNumber").innerHTML =
+                "Image " + (index + 1) + " of " + images.length;
+        }
+
+        function nextImage() {
+            index++;
+
+            if (index >= images.length) {
+                index = 0;
+            }
+
+            displayImage();
+        }
+
+        function previousImage() {
+            index--;
+
+            if (index < 0) {
+                index = images.length - 1;
+            }
+
+            displayImage();
+        }
+
+    </script>
+
+</body>
+</html>
