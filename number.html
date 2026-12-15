@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Number Guessing Game</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #74ebd5, #acb6e5);
+            text-align: center;
+            padding: 50px;
+        }
+
+        .game {
+            background-color: white;
+            padding: 30px;
+            width: 300px;
+            margin: auto;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px gray;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        input {
+            padding: 10px;
+            width: 80%;
+            margin: 15px;
+            border: 2px solid #aaa;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #6c63ff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        button:hover {
+            background-color: #4834d4;
+        }
+
+        #message {
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="game">
+
+        <h1>Guess the Number!</h1>
+
+        <p>Guess a number between 1 and 20.</p>
+
+        <input type="number" id="guess" placeholder="Enter your guess" min="1" max="20">
+
+        <br>
+
+        <button onclick="checkGuess()">Check Guess</button>
+
+        <p id="message">Start Guessing!</p>
+
+        <p id="attempts">Attempts remaining: 5</p>
+
+        <button onclick="playAgain()">Play Again</button>
+
+    </div>
+
+    <script>
+
+        let secretNumber;
+        let attempts;
+
+        function startGame() {
+            secretNumber = Math.floor(Math.random() * 20) + 1;
+            attempts = 5;
+
+            document.getElementById("message").innerHTML = "Start Guessing!";
+            document.getElementById("attempts").innerHTML = "Attempts remaining: 5";
+            document.getElementById("guess").value = "";
+            document.getElementById("guess").disabled = false;
+        }
+
+        function checkGuess() {
+
+            let guess = Number(document.getElementById("guess").value);
+
+            if (guess < 1 || guess > 20 || document.getElementById("guess").value === "") {
+                document.getElementById("message").innerHTML = "Enter a number between 1 and 20!";
+                return;
+            }
+
+            if (attempts <= 0) {
+                return;
+            }
+
+            attempts--;
+
+            if (guess === secretNumber) {
+                document.getElementById("message").innerHTML = "Correct! You Won! 🎉";
+                document.getElementById("guess").disabled = true;
+            }
+            else if (guess > secretNumber) {
+                document.getElementById("message").innerHTML = "Too High!";
+            }
+            else {
+                document.getElementById("message").innerHTML = "Too Low!";
+            }
+
+            document.getElementById("attempts").innerHTML =
+                "Attempts remaining: " + attempts;
+
+            if (attempts === 0 && guess !== secretNumber) {
+                document.getElementById("message").innerHTML =
+                    "Game Over! The number was " + secretNumber;
+                document.getElementById("guess").disabled = true;
+            }
+        }
+
+        function playAgain() {
+            startGame();
+        }
+
+        startGame();
+
+    </script>
+
+</body>
+</html>
