@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rock Paper Scissors Game</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e9edf3;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .game-container {
+            background-color: white;
+            width: 520px;
+            max-width: 100%;
+            min-height: 544px;
+            padding: 36px 25px;
+            text-align: center;
+            border-radius: 17px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            font-size: 34px;
+            color: #273849;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #888;
+            font-size: 16px;
+            margin-bottom: 32px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .buttons button {
+            background-color: #405d78;
+            color: white;
+            border: none;
+            padding: 15px 17px;
+            border-radius: 9px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .buttons button:hover {
+            background-color: #293f56;
+        }
+
+        .result-box {
+            background-color: #f0f4f8;
+            border-radius: 12px;
+            height: 100px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .result-box h2 {
+            color: #34495e;
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .result-box p {
+            color: #888;
+            font-size: 16px;
+        }
+
+        .score-container {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 32px;
+            margin-bottom: 26px;
+        }
+
+        .score-box {
+            background-color: #f0f4f8;
+            width: 126px;
+            height: 90px;
+            border-radius: 12px;
+            padding: 12px;
+        }
+
+        .score-box h3 {
+            color: #405d78;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .score-box h2 {
+            color: #273849;
+            font-size: 25px;
+        }
+
+        .restart {
+            background-color: #bd625c;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 9px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .restart:hover {
+            background-color: #a64d48;
+        }
+
+        @media (max-width: 550px) {
+
+            .game-container {
+                width: 95%;
+                padding: 30px 15px;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+
+            .buttons {
+                gap: 7px;
+            }
+
+            .buttons button {
+                padding: 13px 10px;
+                font-size: 13px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="game-container">
+
+        <h1>Rock Paper Scissors</h1>
+
+        <p class="subtitle">
+            Choose your move and play!
+        </p>
+
+        <div class="buttons">
+
+            <button onclick="playGame('rock')">
+                ✊ Rock
+            </button>
+
+            <button onclick="playGame('paper')">
+                ✋ Paper
+            </button>
+
+            <button onclick="playGame('scissors')">
+                ✌ Scissors
+            </button>
+
+        </div>
+
+        <div class="result-box">
+
+            <h2 id="result">Let's Play!</h2>
+
+            <p id="computerChoice">
+                Make your first move!
+            </p>
+
+        </div>
+
+        <div class="score-container">
+
+            <div class="score-box">
+
+                <h3>You</h3>
+
+                <h2 id="userScore">0</h2>
+
+            </div>
+
+            <div class="score-box">
+
+                <h3>Computer</h3>
+
+                <h2 id="computerScore">0</h2>
+
+            </div>
+
+        </div>
+
+        <button class="restart" onclick="restartGame()">
+            Restart Game
+        </button>
+
+    </div>
+
+    <script>
+
+        let userScore = 0;
+        let computerScore = 0;
+
+        function playGame(userChoice) {
+
+            let choices = ["rock", "paper", "scissors"];
+
+            let randomNumber = Math.floor(Math.random() * 3);
+
+            let computerChoice = choices[randomNumber];
+
+            let result;
+
+            if (userChoice === computerChoice) {
+
+                result = "It's a Draw!";
+
+            }
+
+            else if (
+                (userChoice === "rock" && computerChoice === "scissors") ||
+                (userChoice === "paper" && computerChoice === "rock") ||
+                (userChoice === "scissors" && computerChoice === "paper")
+            ) {
+
+                result = "You Win!";
+
+                userScore++;
+
+            }
+
+            else {
+
+                result = "Computer Wins!";
+
+                computerScore++;
+
+            }
+
+            document.getElementById("result").innerHTML = result;
+
+            document.getElementById("computerChoice").innerHTML =
+                "Computer chose: " + computerChoice;
+
+            document.getElementById("userScore").innerHTML = userScore;
+
+            document.getElementById("computerScore").innerHTML =
+                computerScore;
+
+        }
+
+        function restartGame() {
+
+            userScore = 0;
+
+            computerScore = 0;
+
+            document.getElementById("userScore").innerHTML = 0;
+
+            document.getElementById("computerScore").innerHTML = 0;
+
+            document.getElementById("result").innerHTML = "Let's Play!";
+
+            document.getElementById("computerChoice").innerHTML =
+                "Make your first move!";
+
+        }
+
+    </script>
+
+</body>
+</html>
