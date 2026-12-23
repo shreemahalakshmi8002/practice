@@ -1,0 +1,322 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #74b9ff, #a29bfe);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            width: 480px;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            flex: 1;
+            min-width: 0;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 15px;
+            background: #6c5ce7;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #4834d4;
+        }
+
+        .weather-info {
+            margin-top: 25px;
+            display: none;
+        }
+
+        .weather-icon {
+            font-size: 60px;
+            margin: 15px;
+        }
+
+        .temperature {
+            font-size: 42px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .condition {
+            font-size: 20px;
+            margin: 10px;
+            color: #555;
+            text-transform: capitalize;
+        }
+
+        .details {
+            display: flex;
+            justify-content: space-around;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .card {
+            background: #f1f2f6;
+            padding: 18px;
+            border-radius: 12px;
+            flex: 1;
+        }
+
+        .error {
+            color: red;
+            margin-top: 15px;
+        }
+
+        @media(max-width: 450px) {
+            .container {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🌤 Weather Dashboard</h1>
+
+        <div class="search-box">
+
+            <input type="text" id="city"
+                placeholder="Enter city name">
+
+            <button onclick="getWeather()">Search</button>
+
+        </div>
+
+        <p class="error" id="error"></p>
+
+        <div class="weather-info" id="weather">
+
+            <h2 id="cityName"></h2>
+
+            <div class="weather-icon" id="icon"></div>
+
+            <div class="temperature" id="temperature"></div>
+
+            <div class="condition" id="condition"></div>
+
+            <div class="details">
+
+                <div class="card">
+                    💧
+                    <h3 id="humidity"></h3>
+                    <p>Humidity</p>
+                </div>
+
+                <div class="card">
+                    💨
+                    <h3 id="wind"></h3>
+                    <p>Wind Speed</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        async function getWeather() {
+
+            let city = document.getElementById("city").value.trim();
+
+            let error = document.getElementById("error");
+
+            let weather = document.getElementById("weather");
+
+            if (city === "") {
+
+                error.innerHTML = "Please enter a city name!";
+
+                weather.style.display = "none";
+
+                return;
+            }
+
+            error.innerHTML = "Loading...";
+
+            weather.style.display = "none";
+
+            try {
+
+                // Get city location
+
+                let locationURL =
+                    `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`;
+
+                let locationResponse = await fetch(locationURL);
+
+                if (!locationResponse.ok) {
+                    throw new Error("Unable to search city. Try again.");
+                }
+
+                let locationData = await locationResponse.json();
+
+                if (!locationData.results ||
+                    locationData.results.length === 0) {
+
+                    throw new Error("City not found! Try again.");
+
+                }
+
+                let place = locationData.results[0];
+
+                let latitude = place.latitude;
+
+                let longitude = place.longitude;
+
+                // Get current weather
+
+                let weatherURL =
+                    `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m&timezone=auto`;
+
+                let weatherResponse = await fetch(weatherURL);
+
+                if (!weatherResponse.ok) {
+                    throw new Error("Unable to get weather data.");
+                }
+
+                let data = await weatherResponse.json();
+
+                let current = data.current;
+
+                // Weather conditions
+
+                let code = current.weather_code;
+
+                let condition = "Clear Sky";
+
+                let icon = "☀️";
+
+                if (code === 0) {
+                    condition = "Clear Sky";
+                    icon = current.is_day ? "☀️" : "🌙";
+                }
+                else if (code <= 3) {
+                    condition = "Partly Cloudy";
+                    icon = "⛅";
+                }
+                else if (code <= 48) {
+                    condition = "Foggy";
+                    icon = "🌫️";
+                }
+                else if (code <= 57) {
+                    condition = "Drizzle";
+                    icon = "🌦️";
+                }
+                else if (code <= 67) {
+                    condition = "Rainy";
+                    icon = "🌧️";
+                }
+                else if (code <= 77) {
+                    condition = "Snowy";
+                    icon = "❄️";
+                }
+                else if (code <= 82) {
+                    condition = "Rain Showers";
+                    icon = "🌧️";
+                }
+                else if (code <= 86) {
+                    condition = "Snow Showers";
+                    icon = "❄️";
+                }
+                else {
+                    condition = "Thunderstorm";
+                    icon = "⛈️";
+                }
+
+                // Display weather details
+
+                document.getElementById("cityName").innerHTML =
+                    place.name + ", " + place.country;
+
+                document.getElementById("icon").innerHTML = icon;
+
+                document.getElementById("temperature").innerHTML =
+                    Math.round(current.temperature_2m) + "°C";
+
+                document.getElementById("condition").innerHTML =
+                    condition;
+
+                document.getElementById("humidity").innerHTML =
+                    current.relative_humidity_2m + "%";
+
+                document.getElementById("wind").innerHTML =
+                    current.wind_speed_10m + " km/h";
+
+                weather.style.display = "block";
+
+                error.innerHTML = "";
+
+            }
+
+            catch (err) {
+
+                error.innerHTML = err.message;
+
+                weather.style.display = "none";
+
+            }
+
+        }
+
+        document.getElementById("city").addEventListener(
+            "keydown", function(event) {
+
+                if (event.key === "Enter") {
+                    getWeather();
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+</html>
